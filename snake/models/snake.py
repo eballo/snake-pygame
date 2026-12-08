@@ -43,7 +43,8 @@ class Snake:
 
     def _get_color(self, player_number: int | None = None) -> tuple[int, int, int]:
         if player_number:
-            return self.game_manager.snake_colors[player_number - 1]
+            colors = self.game_manager.snake_colors
+            return colors[(player_number - 1) % len(colors)]
         return self.game_manager.snake_colors[self.game_manager.snake_color_index]
 
     def get_head_position(self):
@@ -92,8 +93,8 @@ class Snake:
         self.game_manager.snake_sprites.add(segment)
 
     def soft_reset(self):
-        segment = Segment((BOARD_WIDTH // 2), (BOARD_HEIGHT // 2), self.color)
         self.color = self._get_color()
+        segment = Segment((BOARD_WIDTH // 2), (BOARD_HEIGHT // 2), self.color)
         self.positions = [segment]
         self.direction = choice([UP, DOWN, LEFT, RIGHT])
         self.game_manager.snake_sprites.add(segment)
@@ -114,7 +115,7 @@ class Snake:
 
     @staticmethod
     def update_from_json(game_manager, json_response):
-        snake = Snake(game_manager, json_response["player"] + 1)
+        snake = Snake(game_manager, json_response["player"])
         segments = []
         for pos in json_response["positions"]:
             segments.append(Segment(pos[0], pos[1], snake.color))
@@ -133,4 +134,4 @@ class Snake:
         print(f"score: {self.score}")
         print(f"lives: {self.lives}")
         print(f"color: {self.color}")
-        print(f"plyer: {self.player_number}")
+        print(f"player: {self.player_number}")

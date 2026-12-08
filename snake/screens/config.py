@@ -4,6 +4,7 @@ from pygame import font as pygame_font
 from pygame import mixer
 from pygame.locals import (
     KEYDOWN,
+    QUIT,
     K_UP,
     K_DOWN,
     K_LEFT,
@@ -42,7 +43,10 @@ class Config(Text):
             clock.tick(FPS)
 
             for ev in pygame_event.get():
-                if ev.type == KEYDOWN:
+                if ev.type == QUIT:
+                    self.game_manager.state = GameState.QUIT
+
+                elif ev.type == KEYDOWN:
                     if ev.key == K_ESCAPE:
                         self.game_manager.state = GameState.GAME_INTRO
 

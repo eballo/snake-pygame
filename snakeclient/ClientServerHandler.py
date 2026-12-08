@@ -63,7 +63,6 @@ class ClientServerHandler(socket, Thread):
         self.game_manager.other_players_sprites.empty()
         for player in other_players_json:
             snake = self.game_manager.player.update_from_json(self.game_manager, player)
-            snake.debug_info()
             self.game_manager.players.append(snake)
             for seg in snake.positions:
                 self.game_manager.other_players_sprites.add(seg)
